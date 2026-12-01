@@ -213,6 +213,11 @@ describe('vercel.json : un fichier manquant de /assets/ reste un 404', () => {
         expect(rewritten('/assets/index-BoxHwRJ1.js')).toBe(false);
     });
 
+    it('ne réécrit pas le script de mesure d\'audience de Vercel', () => {
+        // Sans Web Analytics activé, un 404 plutôt que index.html servi comme script.
+        expect(rewritten('/_vercel/insights/script.js')).toBe(false);
+    });
+
     it("réécrit toujours les autres adresses vers l'application, sauf /api/", () => {
         expect(rewritten('/')).toBe(true);
         expect(rewritten('/observations/42')).toBe(true);
