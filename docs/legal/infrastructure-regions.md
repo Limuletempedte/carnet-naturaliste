@@ -1,6 +1,6 @@
 # Documentation des regions d'hebergement de l'infrastructure
 
-**Date de mise a jour** : 2026-11-21
+**Date de mise a jour** : 2026-12-01
 
 ---
 
@@ -12,7 +12,7 @@ d'hebergement et les implications RGPD.
 
 **Synthese : les donnees personnelles (compte, observations, photos, sons) sont hebergees
 dans l'Union europeenne (Supabase, region `eu-central-1` / Francfort). Cela ne couvre pas les traitements tiers : Turnstile traite des signaux techniques
-sur une infrastructure mondiale ; l'assistant IA (Anthropic, facultatif, sur consentement par fonctionnalité) envoie la photo
+sur une infrastructure mondiale ; la mesure d'audience (Vercel Web Analytics) est stockée dans un lieu que Vercel ne précise pas ; l'assistant IA (Anthropic, facultatif, sur consentement par fonctionnalité) envoie la photo
 (aide à l'identification), les chiffres du mois (bilan), le texte d'une note (note → fiche) ou une phrase de recherche (recherche en langage naturel) aux États-Unis ; les sauvegardes techniques sont décrites dans le registre.**
 
 ---
@@ -37,12 +37,13 @@ sur une infrastructure mondiale ; l'assistant IA (Anthropic, facultatif, sur con
 | Sous-traitant | Vercel Inc. |
 | Infrastructure | Edge network global (CDN) |
 | Region | Pas de region unique — CDN distribue globalement |
-| Donnees hebergees | Uniquement le frontend public (bundles JS/CSS, assets statiques, configuration). **Aucune donnee personnelle.** |
-| Transfert hors UE | Sans objet — aucune donnee personnelle sur Vercel (fichiers statiques publics uniquement) |
+| Donnees hebergees | Le frontend public (bundles JS/CSS, assets statiques, configuration) et, depuis le 2026-12-01, les statistiques de la mesure d'audience (Web Analytics) : adresse de la page sans paramètres ni fragment, provenance, localisation approximative, système, navigateur, type d'appareil ; empreinte du visiteur effacée sous 24 heures |
+| Transfert hors UE | Possible pour la mesure d'audience : Vercel ne précise pas le lieu de stockage de ces statistiques |
 | Garanties | SOC 2 Type II, chiffrement in-transit (TLS 1.3), DPA |
 
-> L'application est une SPA statique : tout le traitement des donnees personnelles est
-> assure par Supabase (UE). Aucune fonction serveur Vercel ne traite de donnees personnelles.
+> L'application est une SPA statique : les comptes, observations, photos et sons sont
+> traités par Supabase (UE). Aucune fonction serveur Vercel ne les traite. Vercel reçoit
+> seulement la mesure d'audience décrite au traitement 10 du [registre](registre-traitements.md).
 
 ## 3. Supabase Edge Functions (delete-account, ai-identify, ai-text)
 
@@ -86,7 +87,8 @@ le traitement 8 du [registre](registre-traitements.md). La durée de validité d
 | Supabase (BDD + Storage) | eu-central-1 (UE) | Observations, auth, photos, sons | Non |
 | Supabase Edge Fn | eu-central-1 (UE) | JWT (ephemere), photo, chiffres du mois, texte d'une note ou phrase de recherche transmis à Anthropic | Non (la fonction elle-même) |
 | Anthropic (assistant IA) | US (stockage) | Photo réencodée + contexte, chiffres du mois et noms d'espèces, texte d'une note ou phrase de recherche, sur consentement | **Oui** (clauses contractuelles types) |
-| Vercel (CDN) | Global | Frontend public (aucune donnee perso) | Sans objet |
+| Vercel (CDN) | Global | Frontend public | Sans objet |
+| Vercel Web Analytics | Non précisée par Vercel | Mesure d'audience (page, provenance, localisation approximative, appareil) | Possible |
 | iNaturalist | US | Termes de recherche (non personnel) | Lecture seule, pas de donnee perso |
 | GBIF | UE/Global | Termes de recherche (non personnel) | Lecture seule, pas de donnee perso |
 | Wikipédia (Wikimedia Foundation) | US | Nom d'espece (fiche de l'espece) + IP | Lecture seule, pas de donnee perso |

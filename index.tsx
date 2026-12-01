@@ -4,12 +4,16 @@ import { registerSW } from 'virtual:pwa-register';
 import { AuthProvider } from './contexts/AuthContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import { initErrorReporting } from './services/errorReportingService';
+import { startAudienceMeasurement } from './services/audienceService';
 import App from './App';
 import './index.css';
 
 // Suivi des erreurs (Sentry) — no-op si VITE_SENTRY_DSN est absente.
 // Initialise avant tout le reste pour capter aussi les erreurs de demarrage.
 initErrorReporting();
+
+// Mesure d'audience (Vercel Web Analytics) — en production seulement.
+startAudienceMeasurement();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

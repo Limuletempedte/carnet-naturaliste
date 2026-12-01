@@ -1,7 +1,7 @@
 # Registre des traitements de donnees personnelles (RGPD Art. 30)
 
 **Responsable de traitement** : Eliot SERIVE (editeur particulier, service non commercial) — contact : carnetnaturaliste.app@gmail.com
-**Date de mise a jour** : 2026-11-21
+**Date de mise a jour** : 2026-12-01
 
 ---
 
@@ -167,6 +167,21 @@ texte dans `ai_consents`.
 | Mesures propres | Avertissement dans le consentement (éviter les noms de personnes et la localisation précise d'espèces sensibles) ; filtres rendus bornés et vérifiés deux fois (fonction, puis application), un champ fautif est écarté, signalé et jamais appliqué ; textes (nom, lieu, commune, genres) affichés en texte React brut ; la phrase, les filtres et la position ne sont ni journalisés ni envoyés à Sentry ; les traces réseau gardées par Sentry sont réduites à l'adresse du site appelé, sans le lieu cherché. |
 
 > Exploitation : [`docs/ops/ASSISTANT-IA.md`](../ops/ASSISTANT-IA.md). Plan : [`docs/plans/assistant-ia-phase1.md`](../plans/assistant-ia-phase1.md) (sources des faits vérifiés le 2026-11-05).
+
+## Traitement 10 : Mesure d'audience (Vercel Web Analytics)
+
+| Champ | Valeur |
+|---|---|
+| Finalité | Connaître la fréquentation du service (visites, pages vues, provenance, type d'appareil) pour l'améliorer |
+| Base légale | Intérêt légitime (art. 6.1.f) |
+| Données | Par page ouverte : adresse de la page sans paramètres ni fragment, page de provenance, localisation approximative (pays, région, ville), système, navigateur et type d'appareil, horodatage ; visiteur reconnu par une empreinte calculée par Vercel à partir de la requête |
+| Personnes concernées | Tout visiteur du site de production, connecté ou non |
+| Destinataires | Vercel Inc. (Web Analytics) |
+| Conservation | Empreinte du visiteur effacée par Vercel sous 24 heures ; durée de conservation des statistiques non précisée par Vercel |
+| Transfert hors UE | Possible : Vercel ne précise pas le lieu de stockage |
+| Mesures | Script chargé en production seulement (`services/audienceService.ts`) ; paramètres et fragment retirés de l'adresse avant envoi (`beforeSend`), pour ne jamais transmettre les jetons d'un lien de récupération du compte ; pas de cookie tiers ; aucun identifiant de compte, email ni contenu d'observation envoyé |
+
+Sources : [Vercel Web Analytics — Privacy and Compliance](https://vercel.com/docs/analytics/privacy-policy) (lue le 2026-12-01), [option `beforeSend`](https://vercel.com/docs/analytics/package).
 
 ## Droits des personnes concernees
 
